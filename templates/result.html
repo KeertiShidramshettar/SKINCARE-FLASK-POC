@@ -1,9 +1,49 @@
 <!DOCTYPE html>
-<html>
-<head><title>Recommendation</title></head>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recommendation</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f5f7fa; margin: 0; padding: 20px; }
+    h2 { text-align: center; color: #333; margin-bottom: 18px; }
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; max-width: 1000px; margin: 0 auto; }
+    .card { background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); overflow: hidden; display: flex; flex-direction: column; }
+    .card img { width: 100%; height: 200px; object-fit: cover; }
+    .card-body { padding: 15px; flex: 1; }
+    .card-body h3 { margin: 0 0 10px; font-size: 18px; color: #222; }
+    .card-body p { margin: 5px 0; color: #555; font-size: 14px; }
+    .card-footer { padding: 15px; background: #f0f4f8; text-align: center; }
+    .card-footer a { display: inline-block; padding: 8px 14px; border-radius: 6px; text-decoration: none; background: #4CAF50; color: white; font-size: 14px; transition: background 0.3s ease; }
+    .card-footer a:hover { background: #45a049; }
+    .back-link { display: block; text-align: center; margin-top: 24px; color: #4CAF50; text-decoration: none; font-weight: bold; }
+    .no-products { text-align: center; color: #666; padding: 40px 0; }
+  </style>
+</head>
 <body>
-  <h2>Your Personalized Recommendation</h2>
-  <p>{{ result }}</p>
-  <a href="/quiz">Take Quiz Again</a>
+  <h2>Recommended Products for {{ skin_type }} Skin (Concern: {{ concern }})</h2>
+
+  {% if products %}
+    <div class="product-grid">
+      {% for product in products %}
+        <div class="card">
+          <img src="{{ product['product_pic'] }}" alt="{{ product['Product'] }}">
+          <div class="card-body">
+            <h3>{{ product['Product'] }}</h3>
+            <p><strong>Concern:</strong> {{ product.get('Concern', '') }}</p>
+            <p><strong>Category:</strong> {{ product.get('product_group', '') }}</p>
+            <p><strong>Price:</strong> ₹{{ product.get('price', '') }}</p>
+          </div>
+          <div class="card-footer">
+            <a href="{{ product.get('product_url', '#') }}" target="_blank">Buy Now</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="no-products">No products found for your selection.</div>
+  {% endif %}
+
+  <a class="back-link" href="/quiz">← Take Quiz Again</a>
 </body>
 </html>

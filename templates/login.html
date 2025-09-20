@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+<style>
+body { margin: 0; font-family: 'Segoe UI', sans-serif; background: url("static/Valentines-Day-Skincare-Gifts-For-Women-Hero-SCD-020520.jpg") no-repeat center/cover; height: 100vh; display: flex; justify-content: center; align-items: center; background-size: cover; }
+.overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: flex; justify-content: center; align-items: center; }
+.login-box { background: #fff; padding: 30px; border-radius: 10px; width: 350px; text-align: center; box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+.login-box h2 { margin-bottom: 20px; }
+.login-box label { display: block; text-align: left; margin: 10px 0 5px; font-weight: bold; }
+.login-box input { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 5px; }
+.btn { width: 100%; padding: 12px; background: #d67b91; border: none; color: white; border-radius: 25px; cursor: pointer; }
+.btn:hover { background: #b95d74; }
+.error { color: red; margin-bottom: 10px; font-size: 0.9em; }
+</style>
+</head>
+<body>
+<div class="overlay">
+  <div class="login-box">
+    <h2>User Login</h2>
+    <form method="POST" action="{{ url_for('login') }}">
+  <label>Email:</label>
+  <input type="email" name="email" placeholder="Enter email" required>
+  <label>Password:</label>
+  <input type="password" name="password" required>
+  {% if error %}
+    <p class="error">{{ error }}</p>
+  {% endif %}
+  <button type="submit" class="btn">Login</button>
+</form>
+<p>Don’t have an account? <a href="{{ url_for('register') }}">Register here</a></p>
+
+  </div>
+</div>
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  let email = document.getElementById("email").value.trim();
+  let password = document.getElementById("password").value.trim();
+  let errorMsg = document.getElementById("errorMsg");
+  let savedEmail = localStorage.getItem("userEmail");
+  let savedPassword = localStorage.getItem("userPassword");
+  if(email === savedEmail && password === savedPassword){
+    alert("✅ Login successful!");
+    window.location.href = "quiz.html";
+  } else { errorMsg.textContent = "❌ Invalid email or password!"; }
+});
+</script>
+</body>
+</html>

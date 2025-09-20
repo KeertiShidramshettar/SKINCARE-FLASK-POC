@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BloomCare</title>
+  <style>
+    body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #fff; }
+    /* Navbar */
+    header { display: flex; justify-content: space-between; align-items: center; padding: 15px 40px; border-bottom: 1px solid #ccc; background: #fff; position: sticky; top: 0; z-index: 1000; }
+    .logo-container { display: flex; align-items: center; gap: 12px; }
+    header img { height: 60px; }
+    .brand-name { font-size: 1.5rem; font-weight: bold; color: #d67b91; letter-spacing: 1px; }
+    nav a { margin: 0 15px; text-decoration: none; color: #333; font-weight: 500; }
+    nav a:hover { color: #d67b91; }
+    /* Hero Section */
+    .hero { position: relative; text-align: center; background: url("static/Valentines-Day-Skincare-Gifts-For-Women-Hero-SCD-020520.jpg") no-repeat center/cover; height: 80vh; display: flex; justify-content: center; align-items: center; color: white; flex-direction: column; }
+    .hero h1 { font-size: 3rem; font-weight: bold; background: rgba(0, 0, 0, 0.4); padding: 10px 20px; border-radius: 10px; }
+    .hero p { margin-top: 15px; font-size: 1.2rem; background: rgba(0, 0, 0, 0.4); padding: 8px 15px; border-radius: 8px; }
+    /* Button */
+    .btn { margin-top: 25px; padding: 12px 25px; border: none; background: #d67b91; color: white; font-size: 1rem; border-radius: 25px; cursor: pointer; transition: 0.3s; text-decoration: none; display: inline-block; }
+    .btn:hover { background: #b95d74; }
+    /* Gallery Section */
+    .gallery { padding: 50px 20px; text-align: center; }
+    .gallery h2 { font-size: 2rem; margin-bottom: 30px; color: #333; }
+    .gallery-images { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; }
+    .gallery-images img { width: 350px; height: auto; border-radius: 12px; box-shadow: 0 6px 15px rgba(0,0,0,0.2); transition: transform 0.3s ease; }
+    .gallery-images img:hover { transform: scale(1.05); }
+    /* Video Modal */
+    #videoModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); flex-direction: column; justify-content: center; align-items: center; z-index: 2000; }
+    #videoModal h2 { color: #fff; margin-bottom: 15px; font-size: 2rem; text-align: center; }
+    #videoModal video { width: 90vw; height: 80vh; max-width: 100%; max-height: 100%; border-radius: 12px; object-fit: contain; }
+    /* Skip Button */
+    #skipBtn { position: absolute; bottom: 20px; right: 20px; padding: 10px 20px; border: none; background: #d67b91; color: white; font-size: 1rem; border-radius: 20px; cursor: pointer; transition: 0.3s; display: none; }
+    #skipBtn:hover { background: #b95d74; }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <div class="logo-container">
+      <img src="{{ url_for('static', filename='logo2.jpg') }}" alt="Logo">
+
+      <span class="brand-name">BloomCare</span>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="#">Products</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Discover Your Perfect Skincare</h1>
+    <p>Personalized solutions just for your skin</p>
+    <button class="btn" onclick="playTutorial()">Get Started</button>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="gallery">
+    <div class="gallery-images">
+      <img src="static/download.jpg" alt="Skincare 1">
+      <img src="static/Skincare1400.webp" alt="Skincare 2">
+      <img src="static/images.jpg" alt="Skincare 3">
+      <img src="static/images (1).jpg" alt="Skincare 4">
+    </div>
+  </section>
+
+  <!-- Hidden Video Modal -->
+  <div id="videoModal">
+  <h2>Beginners Guide to Skincare</h2>
+  <video id="tutorialVideo" controls>
+    <source src="{{ url_for('static', filename='tutorialvideo.mp4') }}" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <button id="skipBtn" onclick="skipVideo()">Skip Video</button>
+</div>
+
+  <script>
+    function playTutorial() {
+      const modal = document.getElementById("videoModal");
+      const video = document.getElementById("tutorialVideo");
+      const skipBtn = document.getElementById("skipBtn");
+      modal.style.display = "flex";
+      video.play();
+      skipBtn.style.display = "block";
+      video.onended = function() {
+       window.location.href = "{{ url_for('register') }}";
+
+      };
+    }
+    function skipVideo() { window.location.href = "register"; }
+  </script>
+</body>
+</html>

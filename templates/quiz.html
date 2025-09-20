@@ -1,29 +1,122 @@
 <!DOCTYPE html>
-<html>
-<head><title>Skin Quiz</title></head>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skin Quiz</title>
+<style>
+body { margin: 0; font-family: Arial, sans-serif; background: url("static/Valentines-Day-Skincare-Gifts-For-Women-Hero-SCD-020520.jpg") no-repeat center/cover; height: 100vh; display: flex; justify-content: center; align-items: center; }
+.overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: flex; justify-content: center; align-items: center; }
+.quiz-container { background: #fff; padding: 25px 40px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.3); width: 420px; max-width: 90%; text-align: center; }
+h2 { text-align: center; margin-bottom: 20px; color: #333; }
+label { display: block; margin: 12px 0 6px; font-weight: bold; color: #444; }
+.options { margin: 10px 0 20px; text-align: left; }
+.options input { margin-right: 8px; }
+.btn-group { display: flex; justify-content: space-between; margin-top: 15px; }
+button { padding: 10px 20px; border: none; border-radius: 6px; background: #d67b91; color: white; font-size: 15px; cursor: pointer; }
+button:hover { background: #b95d74; }
+.step { display: none; }
+.step.active { display: block; }
+</style>
+</head>
 <body>
-  <h2>Skin Quiz</h2>
-  <form method="POST">
-    <label>Skin Type:</label>
-    <select name="skin_type">
-      <option value="0">Oily</option>
-      <option value="1">Dry</option>
-      <option value="2">Sensitive</option>
-    </select><br>
+<div class="overlay">
+  <div class="quiz-container">
+    <h2>Skin Quiz</h2>
+    <form id="quizForm" method="POST" action="/quiz">
+      <!-- Step 1 -->
+      <div class="step active">
+        <label>What changes are you hoping to see in your skin?</label>
+        <div class="options">
+          <input type="checkbox" name="changes" value="acne"> Get rid of acne <br>
+          <input type="checkbox" name="changes" value="pores"> Reduce pore size <br>
+          <input type="checkbox" name="changes" value="texture"> Improve texture <br>
+          <input type="checkbox" name="changes" value="spots"> Brighten dark spots <br>
+          <input type="checkbox" name="changes" value="dullness"> Eliminate dullness <br>
+        </div>
+        <div class="btn-group">
+          <button type="button" onclick="nextStep()">Next</button>
+        </div>
+      </div>
+      <!-- Step 2 -->
+      <div class="step">
+        <label>What is your skin type?</label>
+        <div class="options">
+          <input type="radio" name="skin_type" value="oily" required> Oily <br>
+          <input type="radio" name="skin_type" value="dry"> Dry <br>
+          <input type="radio" name="skin_type" value="sensitive"> Sensitive <br>
+          <input type="radio" name="skin_type" value="combination"> Combination <br>
+        </div>
+        <div class="btn-group">
+          <button type="button" onclick="prevStep()">Back</button>
+          <button type="button" onclick="nextStep()">Next</button>
+        </div>
+      </div>
 
-    <label>Do you have acne?</label>
-    <select name="acne">
-      <option value="0">No</option>
-      <option value="1">Yes</option>
-    </select><br>
+      <!-- Step 3 -->
+      <div class="step">
+        <label>What skin concerns do you have?</label>
+        <div class="options">
+          <input type="checkbox" name="concern" value="acne"> Acne <br>
+          <input type="checkbox" name="concern" value="dryness"> Dryness <br>
+          <input type="checkbox" name="concern" value="pores"> Large Pores <br>
+          <input type="checkbox" name="concern" value="aging"> Fine Lines / Aging <br>
+          <input type="checkbox" name="concern" value="spots"> Dark Spots / Uneven Tone <br>
+        </div>
+        <div class="btn-group">
+          <button type="button" onclick="prevStep()">Back</button>
+          <button type="button" onclick="nextStep()">Next</button>
+        </div>
+      </div>
 
-    <label>Is your skin oily?</label>
-    <select name="oiliness">
-      <option value="0">No</option>
-      <option value="1">Yes</option>
-    </select><br>
+      <!-- Step 4 -->
+      <div class="step">
+        <label>How long do you spend in the sun daily?</label>
+        <div class="options">
+          <input type="radio" name="sun" value="less30"> Less than 30 minutes <br>
+          <input type="radio" name="sun" value="30to2"> 30 minutes to 2 hours <br>
+          <input type="radio" name="sun" value="2to4"> 2–4 hours <br>
+          <input type="radio" name="sun" value="4plus"> More than 4 hours <br>
+        </div>
+        <div class="btn-group">
+          <button type="button" onclick="prevStep()">Back</button>
+          <button type="button" onclick="nextStep()">Next</button>
+        </div>
+      </div>
 
-    <button type="submit">Get Recommendation</button>
-  </form>
+      <!-- Step 5 -->
+      <div class="step">
+        <label>What concerns do you have about oiliness?</label>
+        <div class="options">
+          <input type="radio" name="oiliness" value="tzone"> Oily T-Zone <br>
+          <input type="radio" name="oiliness" value="wholeface"> Entire face feels oily <br>
+          <input type="radio" name="oiliness" value="none"> Not really an issue <br>
+        </div>
+        <div class="btn-group">
+          <button type="button" onclick="prevStep()">Back</button>
+          <button type="submit">Get Recommendation</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+let currentStep = 0;
+const steps = document.querySelectorAll(".step");
+function showStep(n){ steps.forEach((s,i)=>{ s.classList.remove("active"); if(i===n)s.classList.add("active"); }); }
+function nextStep(){ if(currentStep<steps.length-1){ currentStep++; showStep(currentStep); } }
+function prevStep(){ if(currentStep>0){ currentStep--; showStep(currentStep); } }
+showStep(currentStep);
+
+// ✅ Limit max 3 checkboxes per step
+document.querySelectorAll(".step").forEach(step=>{
+  const checkboxes = step.querySelectorAll("input[type='checkbox']");
+  checkboxes.forEach(cb=>cb.addEventListener("change", ()=>{
+    const checked = step.querySelectorAll("input[type='checkbox']:checked");
+    if(checked.length>3){ cb.checked=false; alert("You can select only up to 3 options in this question."); }
+  }));
+});
+</script>
 </body>
 </html>
